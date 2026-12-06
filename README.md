@@ -55,3 +55,29 @@ docker compose up --build train
 ```bash
 docker compose run --rm --no-deps train ls -lh /models/model.pkl
 ```
+
+## Запуск API и получение прогноза
+
+В терминале с ключами S3 из раздела «Обучение в Docker» запустить:
+
+```bash
+docker compose up --build
+```
+
+Сервис `train` обучает модель и сохраняет её в общий том. После успешного
+завершения обучения запускается `api` и загружает модель.
+
+Когда появится сообщение `Uvicorn running`, открыть второй терминал
+и отправить запрос для отдельной комнаты с одной спальней на двух гостей:
+
+```bash
+curl -X POST http://localhost:8000/predict -H 'Content-Type: application/json' -d '{"accommodates":2,"bedrooms":1,"room_type":"Private room"}'
+```
+
+Ответ при проверке:
+
+```json
+{"predicted_price":96.9}
+```
+
+Цена указана в фунтах за ночь.

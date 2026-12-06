@@ -30,3 +30,28 @@
 Открыть `02_pipeline.ipynb` в Google Colab и выполнить ячейки сверху вниз.
 Ноутбук сохраняет обработку признаков и обученное дерево в `model.pkl`,
 загружает модель и проверяет, что прогнозы после загрузки совпадают.
+
+## Обучение в Docker
+
+Из корня проекта в терминале Bash задайте ключи доступа к S3.
+После каждой команды `read` введите соответствующее значение из файла.
+
+```bash
+read -rsp "KEY_ID: " AWS_ACCESS_KEY_ID && echo
+read -rsp "ACCESS_KEY: " AWS_SECRET_ACCESS_KEY && echo
+export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+```
+
+Запустите обучение в том же терминале:
+
+```bash
+docker compose up --build train
+```
+
+Сервис `train` читает данные из S3, обучает модель и выводит MAE.
+При успешном запуске контейнер завершается с кодом 0.
+Модель сохраняется в томе `models`. Проверить файл можно командой:
+
+```bash
+docker compose run --rm --no-deps train ls -lh /models/model.pkl
+```

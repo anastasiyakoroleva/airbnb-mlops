@@ -1,3 +1,8 @@
 boto3
 pandas
 scikit-learn
+boto3
+pandas
+scikit-learn
+fastapi
+uvicorn

@@ -4,3 +4,6 @@ secretkeys.py
 __pycache__/
 .venv/
 *.pkl
+mlruns/
+mlartifacts/
+mlflow.db
